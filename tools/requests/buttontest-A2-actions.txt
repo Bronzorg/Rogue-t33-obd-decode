@@ -1,0 +1,20 @@
+# Pass A2 actions (memo seconds, memo A2 memo; capture time = memo - 7.16, from the Mac's spoken "Sync" heard at 7.16 s). NAME START END
+flash_to_pass        32.6   37
+high_beam_region     37     50
+pass_belt_buckled_1  67.9   84
+pass_belt_buckled_2  96.5   118
+doors_locked         131.5  156
+driver_dome          210.5  227
+interior_all         242.7  263
+door_light_setting   279.6  300
+passenger_dome       324.3  351
+drv_window_part      363.5  379
+pass_window_part     387    407
+rear_pass_window     424.5  446
+rear_window_2        466    490
+epb_engaged          508.5  528
+auto_stop_off        543    565
+seat_slide_forward   926    947
+seat_back_flat       988    1002
+seat_back_forward    1049   1067
+hazards              1084   1103

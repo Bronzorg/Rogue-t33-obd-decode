@@ -1,0 +1,22 @@
+# Public repo = whitelist. Private by default: raw logs, audio, transcripts, raw scan dumps
+# (they contain the VIN, ECU serials, fob IDs, modem identifiers), working notes.
+logs/
+audio/
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
+
+# working notes (internal; contain memo titles / session detail)
+CLAUDE.md
+notes.md
+findings.md
+
+# reports: only the audited write-ups and charts
+reports/*
+!reports/plots/
+!reports/deep-dive.md
+!reports/coverage-session5.md
+!reports/deepdive6/
+# internal records with session times stay out: reports/session5-*.md, reports/session6-deep-dive.md,
+# reports/gateway-d4-decode.md (public versions live in docs/), reports/reddit-draft.md (for the owner)

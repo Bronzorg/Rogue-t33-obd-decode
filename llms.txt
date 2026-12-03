@@ -1,0 +1,29 @@
+# 2026 Nissan Rogue (T33) OBD diagnostic decode
+
+> Read-only decode of every module reachable from the OBD2 port of a 2026 Nissan Rogue (T33, 1.5 L VC-Turbo, CVT, AWD): 24 modules identified, 9,453 live UDS data identifiers swept, 148 signals decoded with scale, unit, value tables, confidence and evidence. The OBD port sits behind a central gateway and carries only diagnostics (no broadcast frames), so every signal is a UDS ReadDataByIdentifier (service 0x22) reply value or an OBD service-01 PID.
+
+Key facts for tools and agents:
+- **Addressing:** 29-bit modules use request `18DAxxF1` / reply `18DAF1xx` (ECM 0x15, TCM 0x18, ABS 0x2D, 0x12, 0x17, gateway 0xD4). 11-bit modules use OEM pairs (e.g. BCM 745→765); the full list is in data/modules.csv. Bus: 500 kbit/s classic CAN.
+- **Requests:** single-frame `03 22 DH DL` (UDS 0x22, one DID per request). Replies are ISO-TP `62 DH DL data...`. Longer values are multi-frame: send flow control `30 00 00`.
+- **Decoding:** physical = raw × scale + offset. "u16be" = big-endian unsigned 16-bit starting at the first data byte after the DID. "f32be" = IEEE-754 float. Value tables map hex raw values to states.
+- **Safety:** read-only. Send only read requests (OBD 01/09, UDS 0x19/0x22) in the default session. Never write, clear, reset, unlock security access, run routines or control I/O.
+
+## Data (machine-readable)
+- [dbc/rogue-2026-uds-map.json](dbc/rogue-2026-uds-map.json): source of truth. Modules (addressing, identity) and signals (module, did, name, encoding, scale, offset, unit, values, confidence, evidence). Schema: docs/map-schema.md
+- [data/signals.csv](data/signals.csv): the same signals as one flat table, including request/response IDs and the request bytes
+- [data/modules.csv](data/modules.csv): the 24 modules, addressing and identity
+- [dbc/rogue.dbc](dbc/rogue.dbc): DBC; one message per module reply ID, multiplexed on ServiceDID = 0x62<<16 | DID; decodes single-frame replies (values ≤ 4 bytes)
+- [pidpack/rogue-2026-torque-pids.csv](pidpack/rogue-2026-torque-pids.csv): Torque Pro / Car Scanner custom PIDs
+- [data/drive-sample-decoded.csv](data/drive-sample-decoded.csv): a de-identified, decoded 21-minute drive at 1 Hz (speed, rpm, pedal, steering, CVT ratio, coolant, drive mode, cruise, ProPILOT, idle-stop, radar distance)
+
+## Docs
+- [README.md](README.md): overview and results
+- [docs/modules.md](docs/modules.md): all 24 modules and what each exposes
+- [docs/deep-dives.md](docs/deep-dives.md): how signals were found and validated; nuggets and negative results
+- [docs/gateway.md](docs/gateway.md): the central gateway and its event log
+- [docs/map-schema.md](docs/map-schema.md): field definitions for the JSON map
+- [SETUP.md](SETUP.md): hardware, wiring and the step-by-step method to repeat this on another vehicle
+- [ROGUE-2026-MAP.md](ROGUE-2026-MAP.md): human-readable module and signal map
+
+## Tools (Python, any vehicle)
+- [tools/README.md](tools/README.md): every tool. Main entry point: tools/obd_scan.py (ready, sweep, sweep11, didscan, reqpoll --concurrent; --sim for a dry run). Analysis: correlate_drive.py, action_match.py, observations.py. Outputs: gen_dbc.py, validate_dbc.py. Privacy: release_check.py.

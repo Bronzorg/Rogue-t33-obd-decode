@@ -1,0 +1,12 @@
+# BCM snapshot diffs: each state held for one full poll cycle (~30 s). Several changes per state; Pass 2 separates them.
+0    Sync. Sync. Sync. Baseline. Everything off, doors closed. Sit still.
+35   State one. Open the driver door and leave it open. Headlights to low beam. Hazards on. Then sit still.
+75   Hold.
+95   Back to normal. Close the driver door, headlights off, hazards off. Sit still.
+130  State two. Lock all doors with the door switch. Left turn signal on. Pull and hold the high beam on. Then sit still.
+170  Hold.
+190  Back to normal. Unlock the doors, signal off, high beam off. Sit still.
+225  State three. Open the passenger door and the rear hatch. Wipers to intermittent. Dome light on. Then sit still.
+265  Hold.
+285  Back to normal. Close the passenger door and the hatch, wipers off, dome light off. Sit still.
+320  Done with the snapshot pass. Thank you.

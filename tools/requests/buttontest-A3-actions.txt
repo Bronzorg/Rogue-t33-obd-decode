@@ -1,0 +1,8 @@
+# Pass A3 (memo memo A3, capture = memo - 8.9; "Sink" = the Mac's Sync at 8.9 s). NAME START END
+auto_stopstart_off  64     134
+pass_window_down    208    265
+seat_forward        289    336
+interior_all_on     357    410
+door_light_setting  422    459
+seatback_forward    520    545
+lumbar_forward      593    619

@@ -1,0 +1,26 @@
+# Session 8 commute: "Sync" at t = 0 only, then a time mark every 5 minutes. No action prompts while driving.
+0    Sync.
+300  Mark, 5 minutes.
+600  Mark, 10 minutes.
+900  Mark, 15 minutes.
+1200  Mark, 20 minutes.
+1500  Mark, 25 minutes.
+1800  Mark, 30 minutes.
+2100  Mark, 35 minutes.
+2400  Mark, 40 minutes.
+2700  Mark, 45 minutes.
+3000  Mark, 50 minutes.
+3300  Mark, 55 minutes.
+3600  Mark, 60 minutes.
+3900  Mark, 65 minutes.
+4200  Mark, 70 minutes.
+4500  Mark, 75 minutes.
+4800  Mark, 80 minutes.
+5100  Mark, 85 minutes.
+5400  Mark, 90 minutes.
+5700  Mark, 95 minutes.
+6000  Mark, 100 minutes.
+6300  Mark, 105 minutes.
+6600  Mark, 110 minutes.
+6900  Mark, 115 minutes.
+7200  Mark, 120 minutes.

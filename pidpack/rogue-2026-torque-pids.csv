@@ -1,0 +1,82 @@
+Name,ShortName,ModeAndPID,Equation,Min Value,Max Value,Units,Header
+Rogue steering wheel angle,ABS0100,220100,(A*256+B)*0.1-3276.8,,,deg (left +),18DA2DF1
+Rogue wheel speed FL,ABS4B00,224B00,(A*256+B)*0.01,,,km/h,18DA2DF1
+Rogue wheel speed FR,ABS4B01,224B01,(A*256+B)*0.01,,,km/h,18DA2DF1
+Rogue wheel speed RL,ABS4B02,224B02,(A*256+B)*0.01,,,km/h,18DA2DF1
+Rogue wheel speed RR,ABS4B03,224B03,(A*256+B)*0.01,,,km/h,18DA2DF1
+Rogue vehicle speed abs,ABS4B04,224B04,(A*256+B)*0.01,,,km/h,18DA2DF1
+Rogue wheel speed FR alt,ABS120C,22120C,(A*256+B)*0.005692,,,km/h,18DA2DF1
+Rogue wheel speed FL alt,ABS120D,22120D,(A*256+B)*0.005692,,,km/h,18DA2DF1
+Rogue wheel speed RR alt,ABS120E,22120E,(A*256+B)*0.005692,,,km/h,18DA2DF1
+Rogue wheel speed RL alt,ABS120F,22120F,(A*256+B)*0.005692,,,km/h,18DA2DF1
+"Rogue brake pedal switch [0=released, 1=pressed]",ABS4B11,224B11,A,,,,18DA2DF1
+"Rogue vdc off [0=VDC on, 255=VDC off]",ABS4B59,224B59,A,,,,18DA2DF1
+"Rogue selector position [1=P, 2=R, 3=N, 4=D, 20=M1, 21=M2, 22=M3, 23=M4, 24=M5, ",TCM1119,221119,A,,,,18DA18F1
+Rogue any door open,BCM6163,226163,A,,,,745
+Rogue door rear right open,BCM60B7,2260B7,A,,,enum 00/80,745
+Rogue door rear left open,BCM60B5,2260B5,A,,,enum 00/80,745
+Rogue turn lamp output,BCM6290,226290,A,,,,745
+Rogue turn stalk,BCM60A1,2260A1,A,,,,745
+Rogue turn stalk left,BCM600E,22600E,A,,,enum 00/80,745
+Rogue front wiper mode,BCM6012,226012,A,,,,745
+Rogue front wiper wipe pulse,BCM605E,22605E,A,,,,745
+Rogue battery voltage,BCM8000,228000,(A*256+B)*0.01,,,V,745
+Rogue fuel rail pressure actual hires,ECM120C,22120C,(A*256+B)*0.30518,,,kPa,18DA15F1
+Rogue o2 sensor rear b1s2 voltage,ECM111A,22111A,A*0.005,,,V,18DA15F1
+Rogue odometer shared,ECMF0D0,22F0D0,(A*65536+B*256+C),,,km,18DA15F1
+Rogue odometer,MTR0E01,220E01,(A*65536+B*256+C),,,km,743
+Rogue coolant temp gauge,MTR0E04,220E04,A*1-40,,,degC,743
+Rogue cabin temp fine,HVAC4009,224009,(A*256+B)*0.1-40,,,degC,744
+Rogue odometer received,HVACF0D0,22F0D0,(A*65536+B*256+C),,,km,744
+Rogue odometer,GWC001,22C001,(A*65536+B*256+C),,,km,18DAD4F1
+Rogue coolant temp received,VTC2003,222003,A*1-40,,,degC,18DA12F1
+Rogue supply voltage awd,AWD0100,220100,(A*256+B)*0.01,,,V,748
+Rogue supply voltage eps,EPS012F,22012F,A*0.1,,,V,742
+Rogue supply voltage camera,CAM2065,222065,A*0.1,,,V,7DC
+Rogue driver seat heater level,HVAC444E,22444E,A,,,level 0-3,744
+"Rogue steering wheel heater [0=off, 1=on]",HVAC433B,22433B,A,,,enum,744
+Rogue driver temperature setpoint,HVAC4004,224004,A*0.5,,,,744
+"Rogue air outlet mode [0=off, 1=foot, 2=face/dash, 3=foot+dash, 8=defrost]",HVAC4338,224338,A,,,enum,744
+"Rogue front defrost [1=on, 2=off]",HVAC4134,224134,A,,,enum,744
+"Rogue hvac on [0=off, 1=on]",HVAC424A,22424A,A,,,enum,744
+"Rogue driver seatbelt unbuckled [0=buckled, 128=unbuckled]",BCM60B8,2260B8,A,,,enum,745
+"Rogue turn signal flashing a [0=off, 128=lit]",BCM625C,22625C,A,,,enum,745
+"Rogue turn signal flashing b [0=off, 128=lit]",BCM625D,22625D,A,,,enum,745
+"Rogue driver door open [0=closed, 128=open]",BCM6026,226026,A,,,enum,745
+"Rogue liftgate open [0=closed, 128=open]",BCM609B,22609B,A,,,enum,745
+"Rogue auto stop start off [0=auto stop-start enabled, 128=disabled by switch]",BCM60D1,2260D1,A,,,enum,745
+"Rogue epb engaged [0=released, 1=engaged]",ABS4D1F,224D1F,A,,,enum,18DA2DF1
+"Rogue drive mode [0=Auto, 2=Sport, 4=Eco, 6=Snow, 8=Off-road]",AWD0152,220152,A,,,enum,748
+"Rogue cruise engaged [0=off, 1=engaged]",ECM205D,22205D,A,,,enum,18DA15F1
+"Rogue propilot steering assist active [0=inactive, 1=active]",EPS01E4,2201E4,A,,,enum,742
+"Rogue engine auto stopped [0=running, 1=auto-stopped]",ECM2012,222012,A,,,enum,18DA15F1
+"Rogue shift by wire position [1=P, 2=R, 3=N, 4=D]",SBW1101,221101,A,,,enum,79D
+"Rogue gear position ecm [0=P, 1=R, 2=N, 3=D, 4=M]",ECM29A9,2229A9,A,,,enum,18DA15F1
+Rogue steering wheel angle eps,EPS0100,220100,(A*256+B)*0.1-3276.8,,,deg (left +),742
+Rogue steering wheel angle awd,AWD0132,220132,(SIGNED(A)*256+B)*-0.1,,,,748
+Rogue yaw rate awd,AWD0136,220136,(SIGNED(A)*256+B)*0.1,,,deg/s,748
+Rogue engine speed awd,AWD0155,220155,(A*256+B)*0.125,,,rpm,748
+Rogue tachometer,MTR0E02,220E02,(A*256+B)*0.125,,,rpm,743
+Rogue speedometer,MTR0E00,220E00,(A*256+B)*0.01,,,km/h,743
+Rogue vehicle speed camera,CAM2402,222402,(A*256+B)*0.01,,,km/h,7DC
+Rogue yaw rate camera,CAM2405,222405,(A*256+B)*0.1-100,,,,7DC
+Rogue odometer abs 10m,ABS4B06,224B06,(A*16777216+B*65536+C*256+D)*0.01,,,km,18DA2DF1
+Rogue coolant temp received,AWD0154,220154,A,,,degC,748
+"Rogue doors locked keyless [1=locked, 2=unlocked]",KEY411E,22411E,A,,,,799
+Rogue vent mode copy,HVAC4005,224005,A,,,,744
+"Rogue hvac on alt [0=off, 128=on]",HVAC425D,22425D,A,,,,744
+Rogue blower fan speed,HVAC4337,224337,A,,,level 0-7,744
+Rogue passenger seat heater level,HVAC4450,224450,A,,,level 0-3,744
+Rogue intake air temp consult,ECM1106,221106,A*1-50,,,degC,18DA15F1
+Rogue egr temp consult,ECM1143,221143,A*1-50,,,degC,18DA15F1
+Rogue module voltage alt,ECM29FE,2229FE,(A*256+B)*0.01,,,V,18DA15F1
+"Rogue reverse selected [0=not R, 1=R]",ECM2B23,222B23,A,,,,18DA15F1
+Rogue steering wheel angle eps alt,EPS0103,220103,(A*256+B)*0.1-1080,,,deg (left +),742
+"Rogue cvt shift program [0=normal (Auto/Snow/Off-road), 1=Eco, 2=Sport]",TCM1124,221124,A,,,,18DA18F1
+"Rogue rear window switch left [0=released, 1=up requested, 2=down requested]",BCM61A1,2261A1,A,,,enum,745
+"Rogue rear window switch right [0=released, 1=up requested, 2=down requested]",BCM61A2,2261A2,A,,,enum,745
+Rogue drivetrain fluid temp awd,AWD0156,220156,A,,,degC,748
+Rogue tyre pressure FL [1023=no data (sensors asleep)],BCM6304,226304,(A*256+B)*0.735,,,kPa (gauge),745
+Rogue tyre pressure FR [1023=no data (sensors asleep)],BCM6305,226305,(A*256+B)*0.735,,,kPa (gauge),745
+Rogue tyre pressure RL [1023=no data (sensors asleep)],BCM6306,226306,(A*256+B)*0.735,,,kPa (gauge),745
+Rogue tyre pressure RR [1023=no data (sensors asleep)],BCM6307,226307,(A*256+B)*0.735,,,kPa (gauge),745

@@ -1,0 +1,15 @@
+# Cue script: parked, engine idling. Gear selector + brake + throttle, long holds
+# because the TCM poll round is ~1.8 s.
+0    Starting. In park, feet off the pedals. Baseline for fifteen seconds.
+15   Foot on the brake, and keep it there until I say release.
+22   Shift to reverse, and hold.
+34   Shift to neutral, and hold.
+46   Shift to drive, and hold.
+58   Shift to neutral, and hold.
+70   Shift to reverse, and hold.
+82   Shift to park.
+90   Release the brake. Feet off.
+98   Rev the engine to about two thousand five hundred, and hold.
+106  Release the throttle.
+114  Final baseline, feet off.
+126  Done. Thank you.

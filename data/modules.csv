@@ -1,0 +1,25 @@
+module,name,addressing,request_id,response_id,part_number,supplier,supplier_sw_version,confidence
+12,e-VTC: electric intake valve-timing actuator controller (Hitachi Astemo),29bit,18DA12F1,18DAF112,237F06RC1C,A604,VTD040,high
+15,Engine control module (ECM),29bit,18DA15F1,18DAF115,237036RE1A,A604,930,high
+17,VCR: VC-Turbo variable-compression-ratio actuator motor controller (Hitachi Astemo),29bit,18DA17F1,18DAF117,237H06UA1B,A604,3VR20B,high
+18,CVT transmission control module (TCM),29bit,18DA18F1,18DAF118,310F6X231B,A64,310399TH2C,high
+2D,ABS/VDC actuator & electric unit,29bit,18DA2DF1,18DAF12D,476604MU5C,B408,(withheld: per-unit string),medium
+D4,"Central gateway (Sumitomo, 8 CAN channels)",29bit,18DAD4F1,18DAF1D4,284Z16RA0E,A306,RN-RA09B-A0057-1002,high
+70C,"Panasonic CDM (F011 NPANASCDM0), function unconfirmed",11bit,70C,700,285T36RA6A,A701,5001,medium
+713,"Brose actuator controller, most likely power liftgate",11bit,713,733,,BROSE00000,C317i,medium
+723,Front radar (Bosch Radar5; F011 N1BOSCRAD0),11bit,723,735,988907JA4A,BOSCH,SW400_AD1_SW10.4.3_SERIES,high
+73D,"Aptiv unit, logical ECU 1 (F011 N1APTI0410); same hardware as 7D4",11bit,73D,73E,284N04MT0B,Aptiv R,SW4.5.0.F6,high
+742,Electric power steering (JTEKT; F011 NJTEKTEPS0),11bit,742,762,490014MT7C,A202,BA076r_G041_DJG40_TJ660,high
+743,Combination meter / instrument cluster,11bit,743,763,248106RF5C,B517,19F308,medium-high
+744,HVAC / auto A/C amplifier,11bit,744,764,277606MU6F,BHTC,2507420,medium-high
+745,Body control module (BCM),11bit,745,765,284B26RA9D,CONTINENTAL AUTOMOTIVE,A490,medium-high
+747,Navigation/infotainment head unit (Bosch AIVI; F011 RBOSCHNAVI),11bit,747,767,,BOSCH,6426_241212,high
+748,AWD coupling controller (BorgWarner; F011 N1BORG0260),11bit,748,768,387607LA2A,15RF,S840-2022980,high
+74D,IPDM E/R (Sumitomo USM; F011 RSUMITUSM0),11bit,74D,76D,,A306,R760,high
+752,Airbag control unit (Veoneer; F011 RVEONAIRB2),11bit,752,772,988204MX0A,1271,P74,high
+799,Intelligent Key / hands-free module (Continental; F011 RCONTIHFM0),11bit,799,7B9,285E26RR2C,CONTINENTAL,0B00,high
+79D,Shift-by-wire control unit (Denso; F011 NDENSOCSCU),11bit,79D,7BD,310386RA5C,A427,SN1DD-007bf,high
+7C3,"Hitachi unit (F011 N1HITA0600), probably around-view camera controller",11bit,7C3,7C9,284E74MU0A,A604,00000BFA,medium
+7CA,"Telematics control unit (AIVC, NissanConnect)",11bit,7CA,7DA,,Continental,,high
+7D4,"Aptiv unit, logical ECU 2 (F011 N1APTI0460); same hardware as 73D",11bit,7D4,7D5,284N04MT0B,Aptiv R,SW4.5.0.F6,high
+7DC,"ZF ADAS unit, most likely front camera (F011 N1ZF##02A0)",11bit,7DC,7DD,284624MK1D,ZF,,medium

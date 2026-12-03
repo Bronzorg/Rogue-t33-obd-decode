@@ -1,0 +1,10 @@
+# Drive: spoken sync marks only (for aligning the phone voice memo). No instructions while driving.
+0    Sync. Sync. Sync. Recording started. Drive whenever you are ready.
+120  Mark, two minutes.
+240  Mark, four minutes.
+360  Mark, six minutes.
+480  Mark, eight minutes.
+600  Mark, ten minutes.
+720  Mark, twelve minutes.
+840  Mark, fourteen minutes. One minute left.
+900  Capture finished. Sync. Sync. Sync.

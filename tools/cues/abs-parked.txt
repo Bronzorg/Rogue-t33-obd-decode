@@ -1,0 +1,19 @@
+# Cue script: parked, engine idling, foot on brake only when told.
+# Format: SECONDS  text   (spoken aloud with macOS `say`, logged as a cue row)
+0    Starting. Hands off the wheel, feet off the pedals. Baseline for fifteen seconds.
+15   Turn the steering wheel slowly all the way left, and hold.
+25   Now slowly back to center, and hold.
+32   Now slowly all the way right, and hold.
+42   Now slowly back to center, and let go.
+50   Press the brake pedal gently, and hold.
+56   Release the brake.
+62   Press the brake pedal hard, and hold.
+68   Release the brake.
+74   Foot on the brake. Shift to reverse.
+81   Shift to neutral.
+88   Shift to drive.
+95   Shift to park. Then release the brake.
+102  Press the V D C off button once.
+110  Press the V D C off button again, to turn it back on.
+118  Hands off, feet off. Final baseline.
+130  Done. Thank you.
