@@ -30,9 +30,6 @@ on any car) and the method, so you can repeat it on your own vehicle.
 - **Car-health / used-car checks:** fault codes and MIL, battery and module supply voltages; **the odometer is stored in 10 different modules (14 locations, including a 10-metre-resolution copy in the ABS unit)**, so a mismatch would reveal tampering; **the airbag module's crash-record slots** (empty on this car).
 - **Radar:** lead-target flag and distance to the vehicle ahead (medium confidence).
 
-### What this car does *not* expose to read-only diagnostics
-Interior/dome lamps, the door-light setting, window positions (only the rear window *switch presses* are readable) and the front-passenger window switch, the power seat (slide, recline, lumbar), and the cruise gap/set speed. Every live value of every candidate module was polled while these were operated, and nothing moved. The CVT's own fluid temperature hasn't been found: a value first decoded as such turned out to be engine coolant as relayed to the transmission. (A drivetrain fluid temperature *is* readable, from the AWD unit.)
-
 ### Nuggets
 - **38 different values move in lockstep with vehicle speed**, spread over 7 modules. The car repeats itself a lot. ![](reports/plots/speed-copies.png)
 - **The AWD unit is a little chassis-sensor hub:** four wheel speeds, its own steering angle (opposite sign), yaw/lateral channels, engine rpm, and a rear-torque request that rises with the pedal. ![](reports/plots/awd-torque-vs-pedal.png)
@@ -44,8 +41,6 @@ Interior/dome lamps, the door-light setting, window positions (only the rear win
 - **Steering angle from three modules agrees**: EPS +462.0° / −453.6° at full lock, ABS +462 / −452. ![](reports/plots/steering-three-modules.png)
 - The OBD port is a **gateway-isolated stub**: the only non-diagnostic frame ever seen is a two-byte wake frame at ignition-on.
 
-## The one rule: read-only
-Passive listening is always fine. Transmitting is limited to requests that **read**: OBD2 service 01/09 PIDs, stored-code reads, UDS ReadDataByIdentifier (0x22). Nothing that writes, clears codes, resets, unlocks security access, runs routines or controls outputs. This rule is **enforced in code**: every frame the tools send passes `tools/readonly_guard.py`, which raises on anything that isn't a read request. Some data the modules list in their own directories refuses a plain read and would need a different diagnostic session; we deliberately left those alone.
 
 ## Hardware
 | | |
@@ -90,8 +85,6 @@ Start with [`llms.txt`](llms.txt): a short index of the project and the facts an
 ## Confidence and evidence
 Every signal carries a confidence level and the evidence behind it: which recording, which action, which correlation. "High" means it was matched on repeated on/off cycles or on a recording it wasn't derived from. Negative results are written down too (e.g. no compression-ratio signal was found in gentle driving), so nobody has to repeat them.
 
-## Privacy
-Raw logs, voice memos and transcripts are **not** published: they contain the VIN, module serial numbers, key-fob IDs, the telematics modem's identifiers, the owner's phone name, and a usage log the key module keeps. `tools/release_check.py` loads those identifiers from your local scan results and blocks any file that contains them before release.
 
 ## Limits
 - This is the **diagnostic view** through the gateway, not the internal CAN buses. Decoding the live broadcast traffic would need a tap behind the gateway.
