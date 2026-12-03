@@ -14,7 +14,7 @@ Every module that answers through the gateway, identified from its own records:
 | 29-bit `0x12` | e-VTC intake-cam actuator | Hitachi Astemo, `NHITAEVTC0` | 29 | supply voltage, coolant, run state |
 | 29-bit `0x17` | VC-Turbo variable-compression actuator | Hitachi Astemo, `NHITACVCR0` | 31 | supply voltage, angle-sensor sin/cos, engine speed |
 | 29-bit `0xD4` | **Central gateway** (8 CAN channels) | Sumitomo, `NSumi8chGW` | 527 | odometer, a 500-slot event log ([gateway.md](gateway.md)) |
-| `745 → 765` | Body control module | Continental | 2,518 | doors, locks, belts (driver), turn-signal state, wipers, headlights, moonroof, driver window, rear window switch presses, stop-start switch, **tyre pressures** (4 wheels, ~0.735 kPa/count, plus sensor status and a probable tyre-temperature channel), battery voltage, minute clock |
+| `745 → 765` | Body control module | Continental | 2,518 | doors, locks, belts (driver), turn-signal state, wipers, headlights, moonroof, driver window, rear window switch presses, stop-start switch, **tyre pressures** (4 wheels, ~0.735 kPa/count, plus sensor status and a probable tyre-temperature channel (low confidence)), battery voltage, minute clock |
 | `744 → 764` | Climate control (dual-zone) | BHTC | 582 | driver and passenger seat-heater levels, **blower fan speed 0-7**, wheel heater, setpoint, vent mode, mode-door position, defrost, cabin/ambient temperature |
 | `743 → 763` | Instrument cluster | Nissan | 85 | tachometer, speedometer, odometer, range, coolant gauge, outside temp, warning-lamp bits |
 | `742 → 762` | Electric power steering | JTEKT, `NJTEKTEPS0` | 110 | steering angle (0.1°), ProPILOT steer-assist state, supply voltage |

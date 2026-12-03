@@ -1,6 +1,6 @@
 # 2026 Nissan Rogue (T33) OBD diagnostic decode
 
-> Read-only decode of every module reachable from the OBD2 port of a 2026 Nissan Rogue (T33, 1.5 L VC-Turbo, CVT, AWD): 24 modules identified, 9,453 live UDS data identifiers swept, 148 signals decoded with scale, unit, value tables, confidence and evidence. The OBD port sits behind a central gateway and carries only diagnostics (no broadcast frames), so every signal is a UDS ReadDataByIdentifier (service 0x22) reply value or an OBD service-01 PID.
+> Read-only decode of every module reachable from the OBD2 port of a 2026 Nissan Rogue (T33, 1.5 L VC-Turbo, CVT, AWD): 24 modules identified, 9,453 live UDS data identifiers swept, 149 signals decoded with scale, unit, value tables, confidence and evidence. The OBD port sits behind a central gateway and carries only diagnostics (no broadcast frames), so every signal is a UDS ReadDataByIdentifier (service 0x22) reply value or an OBD service-01 PID.
 
 Key facts for tools and agents:
 - **Addressing:** 29-bit modules use request `18DAxxF1` / reply `18DAF1xx` (ECM 0x15, TCM 0x18, ABS 0x2D, 0x12, 0x17, gateway 0xD4). 11-bit modules use OEM pairs (e.g. BCM 745→765); the full list is in data/modules.csv. Bus: 500 kbit/s classic CAN.

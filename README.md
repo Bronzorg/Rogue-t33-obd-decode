@@ -17,14 +17,14 @@ on any car) and the method, so you can repeat it on your own vehicle.
 | Data identifiers swept | every module, full 0x0000-0xFFFF range |
 | Live data identifiers | **9,453** UDS data IDs (excluding identity and directory pages); with the 71 standard OBD PIDs, **9,525 items** |
 | Classified across recordings | **92 %** of items seen in 2+ recordings: **7,574 never changed** (configuration/calibration), **1,161 changed** |
-| Signals decoded with units / states | **148** (`dbc/rogue-2026-uds-map.json`) |
+| Signals decoded with units / states | **149** (`dbc/rogue-2026-uds-map.json`) |
 | DBC | **138 signals** in 18 module reply messages; validated by decoding **427,543 real reply frames: 0 mismatches, every signal exercised** (`tools/validate_dbc.py`) |
 | Custom-PID pack | 81 PIDs for Torque Pro / Car Scanner (`pidpack/`) |
 | Broadcast CAN traffic on the OBD port | **none**: the port sits behind a central gateway and only carries diagnostics |
 
 ### What you can read from the OBD port of this car
 - **Driving:** vehicle and four wheel speeds; steering angle (3 independent modules; EPS and ABS agree within 1° at full lock, AWD tracks at r = 0.98); yaw rate and brake pressure (scales medium confidence); brake switch; gear/selector (P/R/N/D/M, shift-by-wire); CVT actual vs target ratio, pulley speeds and torque-converter slip; **net engine torque** (Nm, from the transmission controller); **drive mode** (Auto/Sport/Eco/Snow/Off-road, in the AWD unit, with the CVT shift program following it); **a drivetrain fluid temperature** (AWD unit, °C, confirmed on a cold start); **cruise engaged**; **ProPILOT steering assist active**; **engine auto-stopped** (idle stop); AWD rear-torque request; electronic parking brake; intake-air and EGR temperatures.
-- **Body:** each door, liftgate, locks, both seat belts, turn signals/hazards, wipers, headlight switch, moonroof, driver window state, rear window switch presses, auto stop-start switch, **tyre pressures for all four wheels** (~0.735 kPa per count, calibrated against the dash) and a probable tyre-temperature channel.
+- **Body:** each door, liftgate, locks, both seat belts, turn signals/hazards, wipers, headlight switch, moonroof, driver window state, rear window switch presses, auto stop-start switch, **tyre pressures for all four wheels** (~0.735 kPa per count, calibrated against the dash) and a probable tyre-temperature channel (low confidence).
 - **Climate:** driver and passenger seat-heater levels, **blower fan speed (0-7)**, steering-wheel heater, temperature setpoint (0.5 °C steps, LO/HI), vent mode, defrost, HVAC on, cabin and ambient temperatures.
 - **Dash:** tachometer, speedometer, odometer, range, coolant gauge, outside temperature, warning-lamp bits (high beam, turn, parking brake).
 - **Car-health / used-car checks:** fault codes and MIL, battery and module supply voltages; **the odometer is stored in 10 different modules (14 locations, including a 10-metre-resolution copy in the ABS unit)**, so a mismatch would reveal tampering; **the airbag module's crash-record slots** (empty on this car).
@@ -70,7 +70,7 @@ Full guide with every command: **[SETUP.md](SETUP.md)**. In short:
 ## Outputs
 | File | What it is |
 |---|---|
-| [`dbc/rogue-2026-uds-map.json`](dbc/rogue-2026-uds-map.json) | **Source of truth:** 24 modules (identity, addressing) + 148 signals with encoding, scale, unit, value tables, confidence and evidence. Schema: [`docs/map-schema.md`](docs/map-schema.md) |
+| [`dbc/rogue-2026-uds-map.json`](dbc/rogue-2026-uds-map.json) | **Source of truth:** 24 modules (identity, addressing) + 149 signals with encoding, scale, unit, value tables, confidence and evidence. Schema: [`docs/map-schema.md`](docs/map-schema.md) |
 | [`data/signals.csv`](data/signals.csv), [`data/modules.csv`](data/modules.csv) | The same map as flat tables, including request/response IDs and the exact request bytes |
 | [`dbc/rogue.dbc`](dbc/rogue.dbc) | Generated DBC: one message per module reply ID, multiplexed on `0x62 DID`; decodes single-frame UDS replies in any CAN tool |
 | [`pidpack/rogue-2026-torque-pids.csv`](pidpack/rogue-2026-torque-pids.csv) | 81 custom PIDs (Torque Pro CSV, importable by Car Scanner). Headers are request IDs; the 29-bit ones (`18DAxxF1`) need an app that supports 29-bit headers. **Not yet tested in-app.** The CVT ratio/pulley values and the net torque are 32-bit floats, which Torque formulas can't express; read them with `tools/signals.py`. |

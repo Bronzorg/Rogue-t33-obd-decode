@@ -1,6 +1,6 @@
 # 2026 Nissan Rogue: diagnostic network & signal map
 
-Status as of **session 8**. Module table (§2) is current for all 24 modules. Signal sections 3.1-3.4 and 3.6 were written in sessions 2-4 and are kept as written (with corrections marked); **§3.5 and §4 are current; §3.7-3.9 list the session 5-8 additions**. The authoritative, complete list (148 signals) is the JSON map. Cross-validation of every signal: [`reports/deep-dive.md`](reports/deep-dive.md) (plots in `reports/plots/`). Machine-readable version: [`dbc/rogue-2026-uds-map.json`](dbc/rogue-2026-uds-map.json). Methods and evidence: [`docs/deep-dives.md`](docs/deep-dives.md) (the full internal decode log is not published). How to reproduce: [`SETUP.md`](SETUP.md).
+Status as of **session 8**. Module table (§2) is current for all 24 modules. Signal sections 3.1-3.4 and 3.6 were written in sessions 2-4 and are kept as written (with corrections marked); **§3.5 and §4 are current; §3.7-3.9 list the session 5-8 additions**. The authoritative, complete list (149 signals) is the JSON map. Cross-validation of every signal: [`reports/deep-dive.md`](reports/deep-dive.md) (plots in `reports/plots/`). Machine-readable version: [`dbc/rogue-2026-uds-map.json`](dbc/rogue-2026-uds-map.json). Methods and evidence: [`docs/deep-dives.md`](docs/deep-dives.md) (the full internal decode log is not published). How to reproduce: [`SETUP.md`](SETUP.md).
 
 Vehicle: 2026 Nissan Rogue, VIN `(VIN withheld)······` (WMI JN8 = Nissan Japan SUV), 1.5 L VC-Turbo 3-cylinder (engine family `TNSXT01.5E3K`), CVT, odometer 618.7-626.4 km (OBD PID A6); VIN present in ECM 0x15 and gateway 0xD4 only (cluster/HVAC VIN fields blank).
 
@@ -217,7 +217,7 @@ Full detail with encodings, value tables and evidence: `dbc/rogue-2026-uds-map.j
 | Body | rear window switch presses `745 61A1` (left) / `61A2` (right): 01 up, 02 down; key-module lock state `799 411E`; shifter supply voltage `79D 2102` (0.082 V) |
 | Documented, not single signals | tyre pressures BCM `6304-6307` (see §3.9) + `6215`; AWD `DA70` usage record with a 10 s running-time counter; ECM 24-trip event history `1715-172C` (odometer-stamped); ECM high-load switch `12A6`/`1169` |
 
-### 3.9 Session 8 additions (map v0.8.0, 148 signals; cold-start commute, all 24 modules)
+### 3.9 Session 8 additions (map v0.8.0, 149 signals; cold-start commute, all 24 modules)
 
 | Signal | Module DID | Encoding | Evidence |
 |---|---|---|---|

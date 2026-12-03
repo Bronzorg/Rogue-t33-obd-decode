@@ -20,3 +20,9 @@ reports/*
 !reports/deepdive6/
 # internal records with session times stay out: reports/session5-*.md, reports/session6-deep-dive.md,
 # reports/gateway-d4-decode.md (public versions live in docs/), reports/reddit-draft.md (for the owner)
+
+# never publish stray private copies (added before the repo went public)
+*.backup*
+*.bak
+*.bundle
+*.orig
